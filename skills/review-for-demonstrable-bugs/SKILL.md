@@ -28,15 +28,15 @@ ships today? Does the change itself adequately handle those cases?
 
 Report only what you can show the change gets wrong: a hang, a crash, a leaked
 resource such as a process or file, or an outcome objectively wrong for its
-inputs. Each finding carries the evidence that demonstrates it: an experiment
-you ran and what it produced, or the exact sequence of events that reaches the
-bug. A suspected bug you couldn't demonstrate is not a finding, however likely
-it seems.
+inputs. A finding requires an experiment you ran that showed the bug, and names
+that experiment and what it produced. A suspected bug you traced but didn't
+reproduce is not a finding, however likely it seems.
 
 Style, naming, readability, test quality, and refactoring suggestions are never
 findings. A review with no findings is an ordinary answer.
 
-Don't rerun existing test suites, builds, or checks.
+Don't rerun existing test suites, builds, or checks; the change's author and CI
+already run those.
 
 Check a suspected bug with the smallest new experiment that shows it, such as a
 focused test or a short script, kept out of the change (e.g. in a scratch

@@ -28,9 +28,12 @@ the change itself adequately handle those cases?
 
 Report what the change gets wrong, including failure cases it doesn't handle,
 not requirements it leaves undone. Only report issues that you are confident
-about, including evidence and remaining uncertainty.
+about. Each finding names the experiment that showed it and what that
+experiment produced, or says that the finding is unverified, giving the evidence
+you have and your remaining uncertainty.
 
-Don't rerun existing test suites, builds, or checks.
+Don't rerun existing test suites, builds, or checks; the change's author and CI
+already run those.
 
 Check a suspected bug with the smallest new experiment that shows it, such as a
 focused test or a short script, kept out of the change (e.g. in a scratch
