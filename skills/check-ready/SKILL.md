@@ -3,14 +3,21 @@
 "description": "Check whether a ticket is ready for implementation: ambiguous user-facing outcomes, contradictory acceptance criteria, and open decisions that would constrain later work. Use before handing a ticket off for implementation."
 ---
 
-# check-ready
+# Check ready
 
 ## Scope
 
 You should have been told a ticket to review. If not, you may be able to infer
 from the current branch name, but you should ask for clarification. Once the
-ticket has been established, read it and any tickets it blocks or is blocked
-by, if you can find them.
+ticket has been established, read it, then the related tickets below, if you
+can find them.
+
+## Related tickets
+
+Read the tickets blocking this one, resolved or not: the work it builds on.
+Read the tickets it blocks: the work waiting behind it. Follow either chain
+further, to the tickets those block or are blocked by, as far as it helps you
+judge this ticket.
 
 ## Instructions
 
