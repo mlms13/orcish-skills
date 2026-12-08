@@ -24,7 +24,7 @@ be, say so and weigh the change against its own tickets alone.
 ## Instructions
 
 Before the diff, read its tickets' intent and acceptance criteria, then the
-tickets they block. Don't invent needs those tickets don't state.
+tickets they block. Don't invent needs the tickets you read don't state.
 
 Determine the larger goal and what downstream work expects from this change.
 Flag mismatched contracts or decisions that would force planned work to undo
