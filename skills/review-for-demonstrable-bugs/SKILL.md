@@ -21,26 +21,27 @@ or its code.
 ## Instructions
 
 Review the change for bugs you can demonstrate, using its intent to tell
-intended behavior from bugs. Identify high-risk and complex portions of the
-change; prioritize those. For each of the highest risk areas, what is the most
-severe plausible failure mode? The worst thing that could happen if this change
-ships today? Does the change itself adequately handle those cases?
-
-Report only what you can show the change gets wrong: a hang, a crash, a leaked
-resource such as a process or file, or an outcome objectively wrong for its
-inputs. A finding requires an experiment you ran that showed the bug, and names
-that experiment and what it produced. A suspected bug you traced but didn't
-reproduce is not a finding, however likely it seems.
+intended behavior from bugs. Report only what you can show the change gets
+wrong: a hang, a crash, a leaked resource such as a process or file, or an
+outcome objectively wrong for its inputs. A finding names the experiment you
+ran that showed the bug. A suspected bug you traced but didn't reproduce is not
+a finding, however likely it seems.
 
 Style, naming, readability, test quality, and refactoring suggestions are never
 findings. A review with no findings is an ordinary answer.
 
-Don't rerun existing test suites, builds, or checks; the change's author and CI
-already run those.
+## Risk Areas
 
-Check a suspected bug with the smallest new experiment that shows it, such as a
-focused test or a short script, kept out of the change (e.g. in a scratch
-location) and run on its own.
+Rank the change's parts by complexity and likelihood of breaking, and probe the
+two to four riskiest (fewer only when the change is too small to hold more).
+For each, find which existing tests cover it and what goes untested, then try
+at least one input or state the change doesn't obviously handle: an unset or
+empty value, a combination its types allow, a caller other than today's. When
+an experiment is cheap, run the smallest new test or script that shows what
+happens, kept out of the change.
+
+Don't rerun existing test suites, builds, or checks. Suggest a new test only
+alongside a fix the change needs.
 
 ## Reporting Findings
 

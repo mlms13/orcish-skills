@@ -15,29 +15,31 @@ commit, use that. Stop and ask before reviewing an entire multi-commit branch.
 
 ## Context
 
-Work out the change's intent from what you're told about it, its PR or commits,
-or its code.
+Identify the change's tickets from what you're told, or from the branch,
+commits, or PR body; retrieve their details only when needed to understand
+scope. If they cannot be established, work out the change's intent from what
+you're told, its PR or commits, or its code, and review anyway.
 
 ## Instructions
 
 Review the change for correctness, using its intent to tell intended behavior
-from bugs. Identify high-risk and complex portions of the change; prioritize
-those. For each of the highest risk areas, what is the most severe plausible
-failure mode? The worst thing that could happen if this change ships today? Does
-the change itself adequately handle those cases?
+from bugs. Report only what you're confident the change gets wrong, including
+failure cases it doesn't handle, not requirements it leaves undone. Each finding
+names the experiment that showed it, or says it's unverified, giving your
+evidence and remaining uncertainty.
 
-Report what the change gets wrong, including failure cases it doesn't handle,
-not requirements it leaves undone. Only report issues that you are confident
-about. Each finding names the experiment that showed it and what that
-experiment produced, or says that the finding is unverified, giving the evidence
-you have and your remaining uncertainty.
+## Risk Areas
 
-Don't rerun existing test suites, builds, or checks; the change's author and CI
-already run those.
+Rank the change's parts by complexity and likelihood of breaking, and probe the
+two to four riskiest (fewer only when the change is too small to hold more).
+For each, find which existing tests cover it and what goes untested, then try
+at least one input or state the change doesn't obviously handle: an unset or
+empty value, a combination its types allow, a caller other than today's. When
+an experiment is cheap, run the smallest new test or script that shows what
+happens, kept out of the change.
 
-Check a suspected bug with the smallest new experiment that shows it, such as a
-focused test or a short script, kept out of the change (e.g. in a scratch
-location) and run on its own.
+Don't rerun existing test suites, builds, or checks. Suggest a new test only
+alongside a fix the change needs.
 
 ## Reporting Findings
 
