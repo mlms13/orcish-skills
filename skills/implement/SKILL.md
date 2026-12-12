@@ -34,6 +34,7 @@ branch, or push.
 
 ## Report
 
-When done, summarize what you changed, any decision the ticket left to you, and
-which checks you ran and which you couldn't. Then propose a commit message for
-the changes, following the repository's commit conventions.
+When done, summarize what you changed and which checks you ran and which you
+couldn't. Then list, apart from that summary, each decision you made that the
+ticket left open: what you chose and, briefly, why. Last, propose a commit
+message for the changes, following the repository's commit conventions.
