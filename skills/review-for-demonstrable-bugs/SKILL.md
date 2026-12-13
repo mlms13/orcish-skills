@@ -13,6 +13,22 @@ Otherwise, inspect `git status --short`; prefer unstaged changes, or staged if
 no unstaged exist. If all work is committed and the branch holds a single unique
 commit, use that. Stop and ask before reviewing an entire multi-commit branch.
 
+## Reading the Change
+
+Read the whole change, starting from the files it touches and the lines each
+adds and removes: `git diff --numstat` over the commit range or the unstaged
+changes, adding `--cached` for staged changes, plus any untracked files
+`git status` lists. A file listed without line counts is binary, or its diff
+is turned off by its attributes; it may still be text worth reading, as with
+`git diff --text` for that file. Read a large diff file by file. Don't cut a
+command's output short, as with `head` or `tail`, and don't leave files out
+with pathspecs. When a command's output is saved to a file and you're shown
+only a preview, as Claude Code does with long output, read that file rather
+than working from the preview.
+
+You may judge that a file needs no attention, such as a generated file, and
+leave it unread. When you report, name each file you left unread, and why.
+
 ## Context
 
 Work out the change's intent from what you're told about it, its PR or commits,
