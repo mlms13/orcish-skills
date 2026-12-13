@@ -56,7 +56,8 @@ In extremely rare cases, a single, poorly-worded AC from the ticket itself might
 lead to a more complex implementation than would otherwise be necessary. If you
 have the tickets' ACs, check to see if most of the effort is coming from one AC,
 and whether that AC could be worded differently to still produce a valid outcome
-with much less code. If so, name the AC and propose its rewording.
+with much less code. If so, raise a finding proposing that change to the
+ticket: name the ticket and the AC, and give the wording you propose.
 
 Again, this shouldn't happen often, and the cost of flagging it is exceptionally
 high (as it involves the human needing to re-scope and approve the ticket
