@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Open",
+    "when": { "labels": { "anyOf": ["open"] } },
+    "shape": "rect",
+    "fill": "#2a2f38",
+    "outlineColor": "#7d8796",
+    "textColor": "#dde3ec",
+    "opacity": 1
+  },
+  {
+    "name": "Agreed",
+    "when": { "labels": { "anyOf": ["agreed"] } },
+    "shape": "rounded",
+    "fill": "#1f4e8c",
+    "outlineColor": "#6ea8ff",
+    "textColor": "#ffffff",
+    "opacity": 1
+  },
+  {
+    "name": "Parked",
+    "when": { "labels": { "anyOf": ["parked"] } },
+    "shape": "stadium",
+    "fill": "#1f6f43",
+    "outlineColor": "#5fd08f",
+    "textColor": "#ffffff",
+    "opacity": 1
+  },
+  {
+    "name": "Current",
+    "when": { "labels": { "anyOf": ["current"] } },
+    "fill": "#ffc933",
+    "outlineColor": "#ffffff",
+    "textColor": "#222222",
+    "opacity": 1
+  }
+]
