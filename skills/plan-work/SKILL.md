@@ -170,7 +170,7 @@ orc ticketing serve --provider markdown --plan <name> \
   --config.ticketing.presentation.styles <path>/planning-styles.json
 ```
 
-Tell them that reloading the page shows the latest save, and what the looks
-mean: gray is open, blue is agreed, green is parked, and yellow is the ticket
-you're discussing. A ticket's pieces are drawn above it, so the goal is at the
-bottom.
+Tell them that reloading the page shows the latest save, and what the outline
+colors mean: gray is open, blue is agreed, green is parked, and yellow is the
+ticket you're discussing. A dashed outline means the ticket has pieces. A
+ticket's pieces are drawn above it, so the goal is at the bottom.

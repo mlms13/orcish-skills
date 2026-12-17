@@ -3,16 +3,16 @@
     "name": "Open",
     "when": { "labels": { "anyOf": ["open"] } },
     "shape": "rect",
-    "fill": "#2a2f38",
-    "outlineColor": "#7d8796",
-    "textColor": "#dde3ec",
+    "fill": "#161b22",
+    "outlineColor": "#8b949e",
+    "textColor": "#e6edf3",
     "opacity": 1
   },
   {
     "name": "Agreed",
     "when": { "labels": { "anyOf": ["agreed"] } },
     "shape": "rounded",
-    "fill": "#1f4e8c",
+    "fill": "#0f1f38",
     "outlineColor": "#6ea8ff",
     "textColor": "#ffffff",
     "opacity": 1
@@ -21,7 +21,7 @@
     "name": "Parked",
     "when": { "labels": { "anyOf": ["parked"] } },
     "shape": "stadium",
-    "fill": "#1f6f43",
+    "fill": "#0f2419",
     "outlineColor": "#5fd08f",
     "textColor": "#ffffff",
     "opacity": 1
@@ -29,9 +29,9 @@
   {
     "name": "Current",
     "when": { "labels": { "anyOf": ["current"] } },
-    "fill": "#ffc933",
-    "outlineColor": "#ffffff",
-    "textColor": "#222222",
+    "fill": "#3d2f00",
+    "outlineColor": "#ffc933",
+    "textColor": "#ffffff",
     "opacity": 1
   }
 ]
