@@ -166,11 +166,11 @@ the plan's name and the absolute path of `planning-styles.json`, which is beside
 this `SKILL.md`:
 
 ```sh
-orc ticketing serve --provider markdown --plan <name> \
+orc ticketing serve --provider markdown --plan <name> --first blocked \
   --config.ticketing.presentation.styles <path>/planning-styles.json
 ```
 
 Tell them that reloading the page shows the latest save, and what the outline
 colors mean: gray is open, blue is agreed, green is parked, and yellow is the
 ticket you're discussing. A dashed outline means the ticket has pieces. A
-ticket's pieces are drawn above it, so the goal is at the bottom.
+ticket's pieces are drawn below it, so the goal is at the top.
