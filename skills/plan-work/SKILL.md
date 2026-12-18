@@ -166,7 +166,7 @@ the plan's name and the absolute path of `planning-styles.json`, which is beside
 this `SKILL.md`:
 
 ```sh
-orc ticketing serve --provider markdown --plan <name> --first blocked \
+orc dashboard --provider markdown --plan <name> --first blocked \
   --config.ticketing.presentation.styles <path>/planning-styles.json
 ```
 
