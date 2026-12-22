@@ -11,8 +11,8 @@ layer at a time until every piece is roughly a ticket. You propose, ask, and
 record; the user decides.
 
 The user follows along in a graph of the plan, and another agent may have to
-pick it up without this conversation. So the plan's files are the record: save
-each thing as it's agreed, not at the end.
+pick it up without this conversation. So the plan's tickets are the record:
+save each thing as it's agreed, not at the end.
 
 ## Before You Start
 
@@ -22,13 +22,16 @@ instead:
 
 - `orc` isn't found, stop. Point the user to
   https://github.com/mlms13/orcish#running-orc-locally to set it up.
-- `markdown` isn't a known provider, stop. Their orcish is too old to show
-  local plans, and needs updating.
+- `markdown` isn't a known provider, or `orc ticketing --help` doesn't list
+  `create` and `edit`, stop. Their orcish is too old to keep local plans, and
+  needs updating.
 
 Don't plan without it, or keep the plan somewhere else instead.
 
 If one of those plans is already for this goal, continue it. Read all of its
-tickets first. The one labeled `current` is where the conversation stopped.
+tickets first: `orc ticketing print --provider markdown --plan <name>` lists
+them, and `orc ticketing show --provider markdown --plan <name> <id>` prints one
+with its description. The one labeled `current` is where the conversation stopped.
 Don't reopen what its tickets say was decided.
 
 ## Agree on the Goal
@@ -42,7 +45,7 @@ small. Once everything is broken down, a later pass looks for the earliest
 version worth using.
 
 Save the goal as the plan's first ticket, then give the user the command that
-shows the plan (see [The Plan's Files](#the-plans-files)).
+shows the plan (see [The Plan's Tickets](#the-plans-tickets)).
 
 ## Go Deeper, One Ticket at a Time
 
@@ -102,7 +105,7 @@ criteria yet. They'd go stale as the rest of the plan takes shape.
 
 Going deeper often shows that an earlier layer missed a piece, or split things
 in the wrong place. Say so, go back to that ticket, and agree on its pieces
-again before you continue. Update its files to match, keeping any decisions
+again before you continue. Update its tickets to match, keeping any decisions
 that still hold.
 
 ## Finish
@@ -118,20 +121,23 @@ Don't write ADRs or glossary entries along the way: the plan holds its own
 decisions. At the end, you may suggest one for a decision that will still matter
 after the plan is built.
 
-## The Plan's Files
+## The Plan's Tickets
 
-Orcish can't create or edit tickets yet, so edit the files yourself. A plan is a
-folder, named for the plan in a few kebab-case words, inside the folder that
-`orc` reported. Each ticket is one markdown file in it, and the file's name
-without `.md` is the ticket's id:
+Make every change with `orc ticketing create` and `orc ticketing edit`, never by
+editing the plan's files. They refuse a change that would break the plan, such
+as a link to a ticket that doesn't exist or a cycle, and say why: fix what they
+report and run the command again.
 
-```markdown
----
-title: 'See the plan as a graph'
-blockedBy: [local-tickets, live-updates]
-labels: [agreed]
----
+Name the plan in a few kebab-case words. Every command takes
+`--provider markdown --plan <name>`, written `<plan>` below. Creating the plan's
+first ticket starts the plan.
 
+`create` prints the new ticket's id, made from its title. Use that id for the
+ticket from then on. Give the description on stdin:
+
+```sh
+orc ticketing create <plan> --title 'See the plan as a graph' \
+  --label open --label current --body-file - <<'EOF'
 We can watch the plan take shape in the browser while we're still discussing it.
 
 ## Decisions
@@ -142,24 +148,29 @@ We can watch the plan take shape in the browser while we're still discussing it.
 ## Notes
 
 - `live-updates` needs `local-tickets` first.
+EOF
 ```
 
-**`blockedBy`** lists the ticket's direct pieces, in the order you agreed on,
-and nothing else: a ticket isn't done until its pieces are. While breaking work
-down, write any other dependency in the notes of the ticket that has it. Every
-id listed needs a file, so write the pieces' files before you link them.
+`orc ticketing edit <plan> <id>` changes a ticket. It takes `--title`,
+`--status`, `--body-file -`, which replaces the whole description, and the
+`--add-` and `--remove-` forms of `--label`, `--blocked-by`, and `--blocking`,
+one label or link each, repeated for more. Before you replace a description,
+read the current one with `orc ticketing show <plan> <id>`.
 
-**`labels`** says how far along the ticket is. Each ticket has exactly one of:
+**Blocking links** join a ticket to its direct pieces, and nothing else: a
+ticket isn't done until its pieces are. Create the pieces in the order you
+agreed on, each with `--blocking <id>` naming the ticket it's a piece of. While
+breaking work down, write any other dependency in the notes of the ticket
+that has it.
+
+**Labels** say how far along a ticket is. Each ticket has exactly one of:
 
 - `open`: not worked out yet. Every new ticket starts here.
 - `agreed`: its direct pieces are agreed on.
 - `parked`: ticket-sized, with nothing left to decide.
 
-The ticket under discussion also has `current`. Move that label, and save, when
-you move to another ticket.
-
-After each save, run `orc ticketing print --provider markdown --plan <name>` and
-fix anything it reports.
+Change it with `--remove-label open --add-label agreed`, say. The ticket under
+discussion also has `current`. Move that label when you move to another ticket.
 
 To show the plan, the user runs this in their own terminal. Give it to them with
 the plan's name and the absolute path of `planning-styles.json`, which is beside
@@ -170,7 +181,7 @@ orc dashboard --provider markdown --plan <name> --first blocked \
   --config.ticketing.presentation.styles <path>/planning-styles.json
 ```
 
-Tell them that reloading the page shows the latest save, and what the outline
-colors mean: gray is open, blue is agreed, green is parked, and yellow is the
+Tell them that the page keeps up with each change on its own, and what the
+outline colors mean: gray is open, blue is agreed, green is parked, and yellow is the
 ticket you're discussing. A dashed outline means the ticket has pieces. A
 ticket's pieces are drawn below it, so the goal is at the top.
