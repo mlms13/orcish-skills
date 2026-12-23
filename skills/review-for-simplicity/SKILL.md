@@ -50,6 +50,20 @@ abstractions.
 Verify findings by reading and tracing the code, not by running it. Don't rerun
 existing test suites, builds, or checks.
 
+### Question Implementation Choices
+
+If you have the tickets' ACs, look for code that exists only because of a choice
+the implementer made, such as rebuilding safety checks a tool provides because
+the change bypasses them. Raise a finding about the choice only if:
+
+- neither the ACs nor the repository's documented conventions require it, and
+- an alternative meets every AC and makes that code unnecessary, not merely
+  smaller.
+
+Mark the finding as coming from an implementation choice: name the choice, all
+the code that depends on it, and the alternative. Check the alternative against
+each AC first; if you aren't sure it meets them all, don't raise the finding.
+
 ### Simplify Acceptance Criteria
 
 In extremely rare cases, a single, poorly-worded AC from the ticket itself might
