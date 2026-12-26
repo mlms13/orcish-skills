@@ -32,18 +32,18 @@ leave it unread. When you report, name each file you left unread, and why.
 ## Context
 
 Identify the change's tickets from what you're told, or from the branch,
-commits, or PR body. The same sources, or the user's request, may limit it to
-some of those tickets' ACs. If the tickets or their ACs cannot be established,
-report that instead of reviewing.
+commits, or PR body. Only what you're asked, or the PR's title or description,
+can limit the change to less than the tickets' ACs. If the tickets or their ACs
+cannot be established, report that instead of reviewing.
 
 ## Instructions
 
 Judge the change against its tickets' acceptance criteria, and read them before
-the diff. If the change is limited to some of those ACs, hold it to only those;
-otherwise every AC is required. Don't invent requirements.
+the diff. Require every AC in full, with only the exception above. Don't invent
+requirements.
 
-- Map each required AC to implementation evidence. Flag unmet, partial, or
-  quietly reinterpreted criteria.
+- Map each required AC, as its ticket words it, to implementation evidence. Flag
+  unmet, partial, or quietly reinterpreted criteria, however rare the case.
 - Does each required AC have a test that would fail on regression? Check the
   tickets' edge cases and unhappy paths. Check for repo norms before requiring a
   test for every edge case.
