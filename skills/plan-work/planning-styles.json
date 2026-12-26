@@ -27,6 +27,29 @@
     "opacity": 1
   },
   {
+    "name": "Ordered",
+    "when": { "labels": { "anyOf": ["ordered"] } },
+    "shape": "stadium",
+    "fill": "#231a3d",
+    "outlineColor": "#b392f0",
+    "textColor": "#ffffff",
+    "opacity": 1
+  },
+  {
+    "name": "Written",
+    "when": { "labels": { "anyOf": ["written"] } },
+    "shape": "stadium",
+    "fill": "#0b2a2e",
+    "outlineColor": "#4dd0e1",
+    "textColor": "#ffffff",
+    "opacity": 1
+  },
+  {
+    "name": "Later",
+    "when": { "labels": { "anyOf": ["later"] } },
+    "opacity": 0.5
+  },
+  {
     "name": "Current",
     "when": { "labels": { "anyOf": ["current"] } },
     "fill": "#3d2f00",

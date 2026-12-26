@@ -1,18 +1,20 @@
 ---
 "name": "plan-work"
-"description": "Use when the user wants to plan a goal, feature, or project too big for one ticket, break work down into tickets, think through a big idea before building it, or continue a plan started earlier."
+"description": "Use when the user wants to plan a goal, feature, or project too big for one ticket, break work down into tickets, think through a big idea before building it, or continue a plan started earlier. Also use to put a plan's tickets in order, write them up, or publish them to GitHub or Linear."
 "created": "2026-04-27"
 ---
 
 # plan-work
 
 Work out a plan with the user: start from a goal, and break it into pieces one
-layer at a time until every piece is roughly a ticket. You propose, ask, and
-record; the user decides.
+layer at a time until every piece is roughly a ticket. Then put the tickets in
+order, write them for whoever builds them, and publish them to a tracker. You
+propose, ask, and record; the user decides, and can stop after any step.
 
 The user follows along in a graph of the plan, and another agent may have to
 pick it up without this conversation. So the plan's tickets are the record:
-save each thing as it's agreed, not at the end.
+save each thing as it's agreed, not at the end. They hold the plan's decisions
+too, so don't write ADRs or glossary entries along the way.
 
 ## Before You Start
 
@@ -22,17 +24,32 @@ instead:
 
 - `orc` isn't found, stop. Point the user to
   https://github.com/mlms13/orcish#running-orc-locally to set it up.
-- `markdown` isn't a known provider, or `orc ticketing --help` doesn't list
-  `create` and `edit`, stop. Their orcish is too old to keep local plans, and
-  needs updating.
+- `markdown` isn't a known provider, or `orc ticketing create --help` doesn't
+  list `--milestone`, stop. Their orcish is too old to keep a plan and publish
+  it, and needs updating.
 
 Don't plan without it, or keep the plan somewhere else instead.
 
 If one of those plans is already for this goal, continue it. Read all of its
 tickets first: `orc ticketing print --provider markdown --plan <name>` lists
 them, and `orc ticketing show --provider markdown --plan <name> <id>` prints one
-with its description. The one labeled `current` is where the conversation stopped.
-Don't reopen what its tickets say was decided.
+with its description. Don't reopen what its tickets say was decided. If one is
+labeled `current`, that's where the conversation stopped. To find the step you're
+on, ignore canceled tickets and take the first of these that fits:
+
+- Some are `open`: [go deeper](#go-deeper-one-ticket-at-a-time).
+- Some are `agreed`: read `order-plan.md`, and start at "Settle What Was Broken
+  Down".
+- Some are `parked`: read `order-plan.md`, and start at "Agree on the Order".
+- Some are `ordered`, and every `written` one has a URL: read `order-plan.md`, and
+  start at "Find the Earliest Version Worth Using". Confirm any `later` labels
+  already there.
+- Some are `ordered`: read `publish-plan.md`, and start at "Write the Tickets".
+- All are `written`: read `publish-plan.md`, and start at "Publish the Tickets",
+  even if some already are.
+
+Those files are beside this `SKILL.md`. Each covers a later part of the work, so
+read one when you reach it, not before.
 
 ## Agree on the Goal
 
@@ -108,25 +125,22 @@ in the wrong place. Say so, go back to that ticket, and agree on its pieces
 again before you continue. Update its tickets to match, keeping any decisions
 that still hold.
 
-## Finish
+## Check the Whole Plan
 
 When no ticket is open, read the whole plan once for contradictions and gaps,
-and settle what you find. Then summarize it briefly.
+and settle what you find. Then summarize it briefly, and say what comes next:
+putting it in order, then writing and publishing the tickets.
 
-Stop there unless the user asks for more. Ordering the tickets, rewriting them
-for an implementer, and publishing them to a tracker aren't part of this skill
-yet.
-
-Don't write ADRs or glossary entries along the way: the plan holds its own
-decisions. At the end, you may suggest one for a decision that will still matter
-after the plan is built.
+If the user wants to go on, **read `order-plan.md`**, which is beside this
+`SKILL.md`, and follow it. Don't order, rewrite, or publish tickets without it.
 
 ## The Plan's Tickets
 
 Make every change with `orc ticketing create` and `orc ticketing edit`, never by
-editing the plan's files. They refuse a change that would break the plan, such
-as a link to a ticket that doesn't exist or a cycle, and say why: fix what they
-report and run the command again.
+editing the plan's files. The one exception is a published ticket's `url`, which
+`publish-plan.md` covers. The commands refuse a change that would break the plan,
+such as a link to a ticket that doesn't exist or a cycle, and say why: fix what
+they report and run the command again.
 
 Name the plan in a few kebab-case words. Every command takes
 `--provider markdown --plan <name>`, written `<plan>` below. Creating the plan's
@@ -154,16 +168,17 @@ EOF
 `orc ticketing edit <plan> <id>` changes a ticket. It takes `--title`,
 `--status`, `--body-file -`, which replaces the whole description, and the
 `--add-` and `--remove-` forms of `--label`, `--blocked-by`, and `--blocking`,
-one label or link each, repeated for more. Before you replace a description,
-read the current one with `orc ticketing show <plan> <id>`.
+one label or link each, repeated for more. The changes in one `edit` are saved
+together or not at all. Before you replace a description, read the current one
+with `orc ticketing show <plan> <id>`.
 
-**Blocking links** join a ticket to its direct pieces, and nothing else: a
-ticket isn't done until its pieces are. Create the pieces in the order you
-agreed on, each with `--blocking <id>` naming the ticket it's a piece of. While
-breaking work down, write any other dependency in the notes of the ticket
-that has it.
+**Blocking links** join a ticket to its direct pieces, and nothing else, until the
+plan is put in order: a ticket isn't done until its pieces are. Create the pieces
+in the order you agreed on, each with `--blocking <id>` naming the ticket it's a
+piece of. Write any other dependency in the notes of the ticket that has it.
 
-**Labels** say how far along a ticket is. Each ticket has exactly one of:
+**Labels** say how far along a ticket is. While breaking work down, each ticket has
+exactly one of:
 
 - `open`: not worked out yet. Every new ticket starts here.
 - `agreed`: its direct pieces are agreed on.
