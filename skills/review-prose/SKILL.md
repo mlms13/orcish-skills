@@ -40,6 +40,11 @@ The primary goal is clarity. We want to boost signals and cut noise. Assuming
 the prose was written by an agent, less is often more. Language and sentence
 structure should be plain and clear, and every line should earn its place.
 
+Judge the whole comment or section a change touches, not only the lines it adds.
+Prose grows one reasonable sentence at a time, so ask whether you'd write all of
+it from scratch today. Proposing to cut or replace it is often the most useful
+finding; asking for more detail rarely is.
+
 If the repo has specific guides for written prose (e.g. comment style, markdown
 guides), make sure those were followed. If not, fall back to repo norms. Beyond
 that, consider the following:
