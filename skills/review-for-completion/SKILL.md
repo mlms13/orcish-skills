@@ -33,14 +33,14 @@ leave it unread. When you report, name each file you left unread, and why.
 
 Identify the change's tickets from what you're told, or from the branch,
 commits, or PR body. Only what you're asked, or the PR's title or description,
-can limit the change to less than the tickets' ACs. If the tickets or their ACs
-cannot be established, report that instead of reviewing.
+can limit the change to less than the tickets' ACs: the one exception to
+requiring every AC in full. If the tickets or their ACs cannot be established,
+report that instead of reviewing.
 
 ## Instructions
 
 Judge the change against its tickets' acceptance criteria, and read them before
-the diff. Require every AC in full, with only the exception above. Don't invent
-requirements.
+the diff. Require every AC in full. Don't invent requirements.
 
 - Map each required AC, as its ticket words it, to implementation evidence. Flag
   unmet, partial, or quietly reinterpreted criteria, however rare the case.
@@ -48,11 +48,14 @@ requirements.
   tickets' edge cases and unhappy paths. Check for repo norms before requiring a
   test for every edge case.
 
-Verify findings by reading and tracing the code, not by running it. Don't rerun
-existing test suites, builds, or checks. Note what you couldn't verify with the
-finding it affects, or in your summary.
+Note what you couldn't verify with the finding it affects, or in your summary.
 
 Name the AC each finding is about.
+
+## Verifying Findings
+
+Verify findings by reading and tracing the code, not by running it. Don't rerun
+existing test suites, builds, or other checks; trust that CI has those covered.
 
 ## Reporting Findings
 

@@ -60,8 +60,10 @@ that, consider the following:
   putting text that is likely to churn (e.g. as features change) in longer-term
   docs (like READMEs, AGENTS files)
 
-Verify findings by reading the code, not by running it. Don't rerun existing
-builds, lint, formatting, or tests; trust that CI has those covered.
+## Verifying Findings
+
+Verify findings by reading and tracing the code, not by running it. Don't rerun
+existing test suites, builds, or other checks; trust that CI has those covered.
 
 ## Reporting Findings
 

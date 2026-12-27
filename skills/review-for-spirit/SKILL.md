@@ -47,8 +47,10 @@ Flag mismatched contracts or decisions that would force planned work to undo
 this implementation, even if its ACs pass. Tie each finding to a concrete
 downstream requirement; avoid speculative future-proofing.
 
+## Verifying Findings
+
 Verify findings by reading and tracing the code, not by running it. Don't rerun
-existing test suites, builds, or checks.
+existing test suites, builds, or other checks; trust that CI has those covered.
 
 ## Reporting Findings
 

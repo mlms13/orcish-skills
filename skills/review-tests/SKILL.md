@@ -49,11 +49,13 @@ Look for ways to factor out common helpers, fixtures, and factories. But be
 mindful of the balance between "real code" under test vs test helpers (as the
 helpers themselves can obscure what real code is actually being tested).
 
-Verify findings by reading and tracing the code, not by running it. Don't rerun
-existing test suites, builds, or checks: your job is not to replicate CI.
+Your job is not to compare tests to their underlying AC. Trust that other review
+steps will check for substance and accuracy.
 
-Similarly, your job is not to compare tests to their underlying AC. Trust that
-other review steps will check for substance and accuracy.
+## Verifying Findings
+
+Verify findings by reading and tracing the code, not by running it. Don't rerun
+existing test suites, builds, or other checks; trust that CI has those covered.
 
 ## Reporting Findings
 

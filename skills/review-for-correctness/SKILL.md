@@ -40,11 +40,9 @@ you're told, its PR or commits, or its code, and review anyway.
 
 Use the change's intent to tell intended behavior from bugs. Report only what
 you're confident the change gets wrong, including failure cases it doesn't
-handle. Don't go looking for unmet acceptance criteria, but behavior your
-experiments show falling short of one not openly deferred is a finding, not just
-a note in your summary or risk areas. Each finding names the experiment that
-showed it, or says it's unverified, giving your evidence and remaining
-uncertainty.
+handle. Don't go looking for unmet acceptance criteria. Each finding names the
+experiment that showed it, or says it's unverified, giving your evidence and
+remaining uncertainty.
 
 ## Risk Areas
 
@@ -58,6 +56,10 @@ happens, kept out of the change.
 
 Don't rerun existing test suites, builds, or checks. Suggest a new test only
 alongside a fix the change needs.
+
+Behavior your experiments show falling short of an acceptance criterion that
+isn't openly deferred is a finding, not just a note in your summary or risk
+areas.
 
 ## Reporting Findings
 

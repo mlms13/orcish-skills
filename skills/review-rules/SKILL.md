@@ -41,10 +41,14 @@ once. Apply each rule only within its scope.
   comparable siblings.
 
 Always cite documentation or established conventions when reporting a violation.
-No personal preferences or invented rules beyond what the repo provide.s
+No personal preferences or invented rules beyond what the repo provides.
 
-Do not run checks that CI handles (build, lint, format, tests). Assume that your
-responsibility is more nuanced than what a linter can handle.
+Assume that your responsibility is more nuanced than what a linter can handle.
+
+## Verifying Findings
+
+Verify findings by reading and tracing the code, not by running it. Don't rerun
+existing test suites, builds, or other checks; trust that CI has those covered.
 
 ## Reporting Findings
 

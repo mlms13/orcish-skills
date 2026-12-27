@@ -29,6 +29,11 @@ than working from the preview.
 You may judge that a file needs no attention, such as a generated file, and
 leave it unread. When you report, name each file you left unread, and why.
 
+## Context
+
+Work out the change's intent from what you're told about it, its PR or commits,
+or its code.
+
 ## Instructions
 
 Read relevant types, callers, and boundary validation to establish what values
@@ -47,9 +52,10 @@ types were used, or the types were verified elsewhere (e.g. at the boundary).
   that would yield invalid states? Be particularly wary of booleans and
   particularly combinations of booleans.
 
-Verify findings by reading and tracing the code and its types, not by running
-it. Don't rerun existing typechecks, builds, test suites, or other checks;
-trust that CI has those covered.
+## Verifying Findings
+
+Verify findings by reading and tracing the code, not by running it. Don't rerun
+existing test suites, builds, or other checks; trust that CI has those covered.
 
 ## Reporting Findings
 
