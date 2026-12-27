@@ -32,9 +32,8 @@ the diff. Require every AC in full. Don't invent requirements.
   tickets' edge cases and unhappy paths. Check for repo norms before requiring a
   test for every edge case.
 
-Note what you couldn't verify with the finding it affects, or in your summary.
-
-Name the AC each finding is about.
+Name each finding's AC and anything unverified. Your summary lists anything
+else unverified, and each AC the change says it omits.
 
 ## Verifying Findings
 
