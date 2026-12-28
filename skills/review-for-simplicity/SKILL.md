@@ -37,8 +37,9 @@ If you have the tickets' ACs, look for two more things:
   how it represents data or where it checks it. Consider each such choice, not
   just the first you find. Raise a choice only if neither the ACs nor the repo's
   documented conventions require it, and an alternative you've confirmed meets
-  every AC makes the code unnecessary, not merely smaller. Name the choice, all
-  the code that depends on it, and the alternative.
+  every AC, and costs users nothing, makes the code unnecessary, not merely
+  smaller. Name the choice, all the code that depends on it, and the
+  alternative.
 - **An AC that adds far more complexity than it's worth.** This is rare. Name
   the ticket and AC, and propose wording that would still give a valid outcome
   with much less code.
